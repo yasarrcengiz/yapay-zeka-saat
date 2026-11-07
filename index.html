@@ -358,6 +358,63 @@
       body.history-open .face-stage { width: min(94vw, 510px); transform: translateY(-2vh); }
     }
 
+
+    :root { --theme-secondary: #007f9a; }
+    body[data-theme="minecraft"] { --cyan:#91ff55; --cyan-soft:#62df39; --cyan-deep:#286c2d; --theme-secondary:#264c25; --eye-glow:0 0 7px rgba(145,255,85,.95),0 0 20px rgba(98,223,57,.72),0 0 48px rgba(62,190,60,.38); background:radial-gradient(ellipse at 50% 45%,rgba(54,120,37,.16),transparent 45%),#020804; }
+    body[data-theme="fenerbahce"] { --cyan:#ffe34d; --cyan-soft:#f0c500; --cyan-deep:#123267; --theme-secondary:#09285a; --eye-glow:0 0 7px rgba(255,227,77,.95),0 0 22px rgba(255,210,0,.7),0 0 50px rgba(0,75,160,.38); background:radial-gradient(ellipse at 50% 45%,rgba(13,48,100,.22),transparent 46%),#02040a; }
+    body[data-theme="galatasaray"] { --cyan:#ffd34d; --cyan-soft:#f1b900; --cyan-deep:#991c28; --theme-secondary:#941d2d; --eye-glow:0 0 7px rgba(255,211,77,.95),0 0 22px rgba(241,185,0,.68),0 0 48px rgba(200,32,52,.4); background:radial-gradient(ellipse at 50% 45%,rgba(130,20,35,.2),transparent 45%),#080304; }
+    body[data-theme="besiktas"] { --cyan:#f3f7fb; --cyan-soft:#cbd5df; --cyan-deep:#687582; --theme-secondary:#515b66; --eye-glow:0 0 7px rgba(255,255,255,.92),0 0 22px rgba(210,225,238,.65),0 0 48px rgba(160,180,200,.32); background:radial-gradient(ellipse at 50% 45%,rgba(120,140,160,.13),transparent 45%),#020304; }
+    body[data-theme="doga"] { --cyan:#4bdcff; --cyan-soft:#23afe0; --cyan-deep:#09518c; --theme-secondary:#f4c542; --eye-glow:0 0 7px rgba(75,220,255,.95),0 0 22px rgba(35,175,224,.72),0 0 48px rgba(0,95,165,.42); background:radial-gradient(ellipse at 50% 45%,rgba(0,90,155,.2),transparent 45%),#020711; }
+    body[data-theme] .eye { border-color:var(--cyan); box-shadow:inset 0 0 18px color-mix(in srgb,var(--cyan) 14%,transparent),var(--eye-glow); }
+    body[data-theme] .eye::before { border-color:color-mix(in srgb,var(--cyan) 30%,transparent); box-shadow:0 0 24px color-mix(in srgb,var(--cyan) 48%,transparent),inset 0 0 18px color-mix(in srgb,var(--cyan) 24%,transparent); }
+    body[data-theme] .eye::after { background:radial-gradient(ellipse,color-mix(in srgb,var(--cyan) 16%,transparent),transparent 70%); }
+    body[data-theme] .clock { color:var(--cyan); }
+    body[data-theme] .seg.on, body[data-theme] .colon i { background:var(--cyan); box-shadow:0 0 3px #fff,0 0 8px var(--cyan),0 0 15px color-mix(in srgb,var(--cyan) 90%,transparent); }
+    body[data-theme] .mouth { background:linear-gradient(90deg,var(--theme-secondary),var(--cyan) 50%,var(--theme-secondary)); box-shadow:0 0 5px #fff,0 0 12px var(--cyan),0 0 28px var(--cyan),0 0 64px color-mix(in srgb,var(--cyan) 48%,transparent); }
+    body[data-theme] .mouth-halo { background:color-mix(in srgb,var(--cyan) 20%,transparent); }
+    body[data-theme] .control-btn { color:var(--cyan); border-color:color-mix(in srgb,var(--cyan) 42%,transparent); }
+    body[data-theme] .status, body[data-theme] .brand { color:color-mix(in srgb,var(--cyan) 60%,white); }
+    body[data-theme="minecraft"] .eye { border-radius:14px; }
+    body[data-theme="minecraft"] .mouth { border-radius:5px; }
+    body[data-theme="minecraft"] .eye::before { border-radius:12px; }
+    .feature-overlay { position:fixed; inset:0; z-index:24; display:grid; place-items:center; padding:18px; background:rgba(0,4,7,.88); backdrop-filter:blur(12px); }
+    .feature-overlay[hidden] { display:none; }
+    .feature-card { width:min(100%,460px); max-height:min(84dvh,720px); display:flex; flex-direction:column; padding:19px; border:1px solid rgba(0,235,255,.34); border-radius:20px; background:linear-gradient(155deg,rgba(2,22,27,.99),rgba(0,7,10,.99)); box-shadow:0 0 38px rgba(0,208,235,.18); }
+    .feature-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:13px; border-bottom:1px solid rgba(0,220,240,.14); }
+    .feature-title { color:#cfffff; font-size:17px; font-weight:800; }
+    .feature-subtitle { margin-top:5px; color:rgba(177,225,230,.57); font-size:10px; line-height:1.45; }
+    .feature-close { width:34px; height:34px; flex:none; border:1px solid rgba(0,230,245,.26); border-radius:50%; color:#8ffaff; background:rgba(0,30,36,.75); font-size:23px; cursor:pointer; }
+    .feature-body { overflow:auto; padding-top:14px; }
+    .theme-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+    .theme-choice { min-height:75px; padding:11px; text-align:left; border:1px solid rgba(0,220,240,.2); border-radius:13px; color:#e7ffff; background:#071216; cursor:pointer; }
+    .theme-choice.active { outline:2px solid #00eaf4; border-color:transparent; }
+    .theme-swatch { display:block; width:100%; height:8px; margin-bottom:10px; border-radius:99px; box-shadow:0 0 13px currentColor; }
+    .theme-choice strong { display:block; font-size:12px; }
+    .theme-choice small { display:block; margin-top:4px; color:rgba(190,235,238,.55); font-size:9px; }
+    .profile-list { display:flex; flex-direction:column; gap:8px; margin-bottom:14px; }
+    .profile-choice { display:flex; align-items:center; gap:10px; width:100%; padding:10px 12px; text-align:left; border:1px solid rgba(0,220,240,.18); border-radius:12px; color:#ddffff; background:#061115; cursor:pointer; }
+    .profile-choice.active { border-color:#00eff8; background:rgba(0,80,90,.28); }
+    .profile-avatar { width:36px; height:36px; display:grid; place-items:center; border-radius:50%; color:#001216; background:#00ddea; font-weight:900; }
+    .profile-name { flex:1; font-size:13px; font-weight:700; }
+    .profile-current { color:#68f8ff; font-size:9px; }
+    .feature-input { width:100%; min-height:44px; margin:6px 0 9px; padding:0 12px; border:1px solid rgba(0,230,245,.32); border-radius:11px; outline:none; color:#e5ffff; background:#020a0d; font-size:15px; }
+    .feature-primary { width:100%; min-height:44px; border:0; border-radius:11px; color:#001216; background:#00ddea; font-size:12px; font-weight:850; cursor:pointer; }
+    .feature-note { margin:12px 0 0; color:rgba(165,215,220,.56); font-size:10px; line-height:1.5; }
+    .study-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+    .study-choice { min-height:70px; padding:10px; border:1px solid rgba(0,220,240,.2); border-radius:12px; color:#e4ffff; background:rgba(0,30,37,.7); text-align:left; cursor:pointer; }
+    .study-choice strong { display:block; font-size:12px; }
+    .study-choice small { display:block; margin-top:5px; color:rgba(180,230,235,.58); font-size:9px; line-height:1.4; }
+    .active-profile-label { position:absolute; top:calc(max(22px, env(safe-area-inset-top)) + 44px); color:rgba(120,240,248,.55); font-size:9px; letter-spacing:.12em; }
+    @media (max-width:600px) {
+      .digit { width:clamp(11px,3.35vw,17px); height:clamp(23px,6.4vw,33px); }
+      .colon { width:clamp(3px,.95vw,5px); }
+      .controls { gap:6px; }
+      .control-btn { width:38px; height:38px; }
+      .control-btn.primary { width:48px; height:48px; }
+      .control-btn svg { width:17px; height:17px; }
+      .active-profile-label { top:calc(max(18px, env(safe-area-inset-top)) + 39px); font-size:8px; }
+    }
+
     @keyframes eye-breathe { 0%,100% { filter: brightness(.94); } 50% { filter: brightness(1.1); } }
     @keyframes colon-pulse { to { opacity: .35; } }
     @keyframes talk-mouth { from { transform: scaleY(.55) scaleX(.84); } to { transform: scaleY(1.25) scaleX(1.04); } }
@@ -384,6 +441,7 @@
 <body>
   <main class="app" id="app">
     <div class="brand">Y A P A Y&nbsp; Z E K A&nbsp; S A A T</div>
+    <div class="active-profile-label" id="activeProfileLabel">ÖĞRENCİ PROFİLİ SEÇ</div>
     <div class="mode-note">DİJİTAL YARDIMCIN</div>
     <section class="face-stage" aria-label="Neon robot saat yüzü">
       <div class="eyes">
@@ -400,6 +458,15 @@
     <div class="controls" aria-label="Uygulama kontrolleri">
       <button class="control-btn" id="historyBtn" aria-label="Konuşma geçmişi" title="Konuşma geçmişi" aria-expanded="false">
         <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
+      </button>
+      <button class="control-btn" id="themeBtn" aria-label="Tema seç" title="Tema seç">
+        <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.3a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3c0-4.8-4-8.7-9-8.7Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="6.8" r="1"/><circle cx="16" cy="8.5" r="1"/></svg>
+      </button>
+      <button class="control-btn" id="profileBtn" aria-label="Öğrenci profili" title="Öğrenci profili">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0M19 5v6M16 8h6"/></svg>
+      </button>
+      <button class="control-btn" id="studyBtn" aria-label="Eğitimim modu" title="Eğitimim modu">
+        <svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5L2 8Z"/><path d="M6 10v6c3 3 9 3 12 0v-6M22 8v7"/></svg>
       </button>
       <button class="control-btn" id="fullscreenBtn" aria-label="Tam ekran" title="Tam ekran">
         <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
@@ -425,6 +492,15 @@
       <div class="history-list" id="historyList"><p class="history-empty">Henüz kayıtlı konuşma yok. İlk sorunu sorduğunda burada görünecek.</p></div>
       <p class="history-private">Konuşmalar yalnızca bu cihazın tarayıcısında saklanır. Ortak cihazlarda ders sonunda geçmişi temizle.</p>
     </aside>
+    <section class="feature-overlay" id="featureOverlay" hidden aria-label="Yapay Zeka Saat menüsü">
+      <div class="feature-card">
+        <div class="feature-head">
+          <div><div class="feature-title" id="featureTitle">Tema seç</div><div class="feature-subtitle" id="featureSubtitle"></div></div>
+          <button class="feature-close" id="featureCloseBtn" type="button" aria-label="Kapat">×</button>
+        </div>
+        <div class="feature-body" id="featureBody"></div>
+      </div>
+    </section>
     <section class="login-overlay" id="loginOverlay" hidden aria-label="Yapay Zeka Saat giriş">
       <form class="login-card" id="loginForm">
         <div class="login-title">YAPAY ZEKA SAAT</div>
@@ -456,7 +532,35 @@
       const historyDrawer = $('historyDrawer');
       const historyBackdrop = $('historyBackdrop');
       const historyList = $('historyList');
-      const HISTORY_KEY = 'yapay-zeka-saat-history-v1';
+      const HISTORY_KEY = 'yapay-zeka-saat-history-v2';
+      const PROFILES_KEY = 'yapay-zeka-saat-profiles-v1';
+      const ACTIVE_PROFILE_KEY = 'yapay-zeka-saat-active-profile';
+      const THEMES = [
+        { id:'neon', name:'Neon', detail:'Klasik turkuaz görünüm', color:'#00f5f5', secondary:'#007f9a' },
+        { id:'minecraft', name:'Minecraft', detail:'Piksel ve yeşil neon', color:'#91ff55', secondary:'#264c25' },
+        { id:'fenerbahce', name:'Fenerbahçe', detail:'Lacivert ve sarı', color:'#ffe34d', secondary:'#09285a' },
+        { id:'galatasaray', name:'Galatasaray', detail:'Kırmızı ve sarı', color:'#ffd34d', secondary:'#941d2d' },
+        { id:'besiktas', name:'Beşiktaş', detail:'Siyah ve beyaz', color:'#f3f7fb', secondary:'#515b66' },
+        { id:'doga', name:'Doğa Koleji', detail:'Mavi ve altın vurgular', color:'#4bdcff', secondary:'#f4c542' }
+      ];
+      const STUDY_SUBJECTS = [
+        { name:'Matematik', icon:'➗', detail:'Problem çöz ve ipuçları al', prompt:'Matematik çalışalım. 5. sınıf seviyesinde, adım adım ipuçları ver; hemen sonucu söyleme.' },
+        { name:'Türkçe', icon:'📚', detail:'Okuma ve anlamayı geliştir', prompt:'Türkçe çalışalım. 5. sınıf seviyesinde kelime, okuduğunu anlama ve anlatım becerilerine odaklan.' },
+        { name:'Fen Bilimleri', icon:'🔬', detail:'Bilimi keşfet ve sorgula', prompt:'Fen Bilimleri çalışalım. 5. sınıf seviyesinde örneklerle açıkla ve merak uyandıran sorular sor.' },
+        { name:'İngilizce', icon:'🌍', detail:'Basit İngilizce pratik yap', prompt:'İngilizce çalışalım. 5. sınıf seviyesinde kısa İngilizce konuşma alıştırmaları yaptır; gerektiğinde Türkçe açıkla.' },
+        { name:'Genel Kültür', icon:'💡', detail:'Bilgini küçük testlerle dene', prompt:'Genel kültür çalışalım. Yaşa uygun kısa sorular sor, cevap için düşünme süresi ver ve ipucu kullan.' }
+      ];
+      function loadProfiles() {
+        try {
+          const value = JSON.parse(localStorage.getItem(PROFILES_KEY) || '[]');
+          return Array.isArray(value) ? value.filter(p => p && typeof p.id === 'string' && typeof p.name === 'string') : [];
+        } catch (_) { return []; }
+      }
+      let profiles = loadProfiles();
+      let activeProfileId = localStorage.getItem(ACTIVE_PROFILE_KEY) || (profiles[0] ? profiles[0].id : null);
+      if (activeProfileId && !profiles.some(p => p.id === activeProfileId)) activeProfileId = profiles[0] ? profiles[0].id : null;
+      let studyMode = false;
+      let studySubject = '';
       let conversations = loadConversations();
       let activeConversationId = null;
       let lastAnswer = '';
@@ -491,14 +595,15 @@
         target.setAttribute('aria-label', `Saat ${time}`);
       }
 
+      function profileHistoryKey() { return HISTORY_KEY + ':' + (activeProfileId || 'guest'); }
       function loadConversations() {
         try {
-          const saved = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+          const saved = JSON.parse(localStorage.getItem(profileHistoryKey()) || '[]');
           return Array.isArray(saved) ? saved.filter(item => item && Array.isArray(item.messages)) : [];
         } catch (_) { return []; }
       }
       function saveConversations() {
-        try { localStorage.setItem(HISTORY_KEY, JSON.stringify(conversations.slice(0, 40))); }
+        try { localStorage.setItem(profileHistoryKey(), JSON.stringify(conversations.slice(0, 40))); }
         catch (_) { showToast('Konuşma geçmişi bu cihazda saklanamadı.'); }
       }
       function activeConversation() {
@@ -589,10 +694,187 @@
         document.body.classList.remove('history-open');
       }
 
+
+      const featureOverlay = $('featureOverlay');
+      const featureTitle = $('featureTitle');
+      const featureSubtitle = $('featureSubtitle');
+      const featureBody = $('featureBody');
+      const activeProfileLabel = $('activeProfileLabel');
+      function persistProfiles() {
+        try { localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles)); }
+        catch (_) { showToast('Profil bu cihazda saklanamadı.'); }
+      }
+      function currentProfile() { return profiles.find(p => p.id === activeProfileId) || null; }
+      function updateProfileLabel() {
+        const profile = currentProfile();
+        activeProfileLabel.textContent = profile ? 'ÖĞRENCİ: ' + profile.name.toLocaleUpperCase('tr-TR') : 'ÖĞRENCİ PROFİLİ SEÇ';
+        $('profileBtn').title = profile ? 'Öğrenci: ' + profile.name : 'Öğrenci profili seç';
+      }
+      function applyTheme(themeId, save) {
+        const theme = THEMES.find(t => t.id === themeId) || THEMES[0];
+        document.body.dataset.theme = theme.id;
+        const profile = currentProfile();
+        if (save && profile) {
+          profile.theme = theme.id;
+          persistProfiles();
+        }
+      }
+      function selectProfile(id) {
+        const profile = profiles.find(p => p.id === id);
+        if (!profile) return;
+        activeProfileId = id;
+        localStorage.setItem(ACTIVE_PROFILE_KEY, id);
+        conversations = loadConversations();
+        activeConversationId = null;
+        chatHistory = [];
+        lastAnswer = '';
+        studyMode = false;
+        studySubject = '';
+        applyTheme(profile.theme || 'neon', false);
+        updateProfileLabel();
+        renderHistory();
+        closeFeature();
+        showReply('Merhaba ' + profile.name + '! Yeni bir sohbet başlatabilirsin.');
+        setMode('', 'SİSTEM HAZIR');
+      }
+      function closeFeature() { featureOverlay.hidden = true; }
+      function openFeature(title, subtitle, renderer) {
+        featureTitle.textContent = title;
+        featureSubtitle.textContent = subtitle || '';
+        featureBody.replaceChildren();
+        renderer();
+        featureOverlay.hidden = false;
+      }
+      function renderThemeChoices() {
+        const grid = document.createElement('div');
+        grid.className = 'theme-grid';
+        const selected = currentProfile() ? (currentProfile().theme || 'neon') : 'neon';
+        THEMES.forEach(theme => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'theme-choice' + (theme.id === selected ? ' active' : '');
+          const swatch = document.createElement('span');
+          swatch.className = 'theme-swatch';
+          swatch.style.background = 'linear-gradient(90deg,' + theme.secondary + ',' + theme.color + ')';
+          swatch.style.color = theme.color;
+          const name = document.createElement('strong');
+          name.textContent = theme.name;
+          const detail = document.createElement('small');
+          detail.textContent = theme.detail;
+          button.append(swatch, name, detail);
+          button.addEventListener('click', () => {
+            applyTheme(theme.id, true);
+            featureBody.querySelectorAll('.theme-choice').forEach(el => el.classList.remove('active'));
+            button.classList.add('active');
+            showToast(theme.name + ' teması seçildi.');
+          });
+          grid.append(button);
+        });
+        featureBody.append(grid);
+        const note = document.createElement('p');
+        note.className = 'feature-note';
+        note.textContent = 'Takım temaları kulüp renklerinden esinlenir; resmî kulüp logosu kullanılmaz. Seçimin bu öğrenci profiline kaydedilir.';
+        featureBody.append(note);
+      }
+      function renderProfiles() {
+        const list = document.createElement('div');
+        list.className = 'profile-list';
+        if (!profiles.length) {
+          const empty = document.createElement('p');
+          empty.className = 'feature-note';
+          empty.textContent = 'İlk öğrenci profilini oluştur. Her öğrenci kendi sohbet geçmişini ve temasını bu cihazda ayrı tutar.';
+          list.append(empty);
+        }
+        profiles.forEach(profile => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'profile-choice' + (profile.id === activeProfileId ? ' active' : '');
+          const avatar = document.createElement('span');
+          avatar.className = 'profile-avatar';
+          avatar.textContent = profile.name.trim().charAt(0).toLocaleUpperCase('tr-TR') || 'Ö';
+          const name = document.createElement('span');
+          name.className = 'profile-name';
+          name.textContent = profile.name;
+          const current = document.createElement('span');
+          current.className = 'profile-current';
+          current.textContent = profile.id === activeProfileId ? 'SEÇİLİ' : 'AÇ';
+          button.append(avatar, name, current);
+          button.addEventListener('click', () => selectProfile(profile.id));
+          list.append(button);
+        });
+        featureBody.append(list);
+        const form = document.createElement('form');
+        const input = document.createElement('input');
+        input.className = 'feature-input';
+        input.maxLength = 20;
+        input.autocomplete = 'off';
+        input.placeholder = 'Öğrenci takma adı';
+        input.setAttribute('aria-label', 'Öğrenci takma adı');
+        const submit = document.createElement('button');
+        submit.type = 'submit';
+        submit.className = 'feature-primary';
+        submit.textContent = '＋ YENİ PROFİL OLUŞTUR';
+        const error = document.createElement('p');
+        error.className = 'feature-note';
+        form.append(input, submit, error);
+        form.addEventListener('submit', event => {
+          event.preventDefault();
+          const name = input.value.trim().replace(/[<>]/g, '').slice(0,20);
+          if (name.length < 2) { error.textContent = 'En az iki karakterli bir takma ad yaz.'; return; }
+          if (profiles.length >= 30) { error.textContent = 'Bu cihazda en fazla 30 profil oluşturabilirsin.'; return; }
+          const id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
+          profiles.push({ id, name, theme:'neon', createdAt:Date.now() });
+          persistProfiles();
+          selectProfile(id);
+          showToast(name + ' profili oluşturuldu.');
+        });
+        featureBody.append(form);
+        const note = document.createElement('p');
+        note.className = 'feature-note';
+        note.textContent = 'Gizlilik: Gerçek soyad, telefon, okul numarası veya fotoğraf kullanma. Profiller yalnızca bu cihazda saklanır; başka cihaza aktarılmaz.';
+        featureBody.append(note);
+      }
+      function renderStudyChoices() {
+        const grid = document.createElement('div');
+        grid.className = 'study-grid';
+        STUDY_SUBJECTS.forEach(subject => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'study-choice';
+          const strong = document.createElement('strong');
+          strong.textContent = subject.icon + ' ' + subject.name;
+          const small = document.createElement('small');
+          small.textContent = subject.detail;
+          button.append(strong, small);
+          button.addEventListener('click', () => {
+            studyMode = true;
+            studySubject = subject.name;
+            closeFeature();
+            setMode('', 'EĞİTİMİM • ' + subject.name.toLocaleUpperCase('tr-TR'));
+            showReply(subject.name + ' çalışması başladı. Mikrofona dokunup sorunu sor; sana ipuçlarıyla yardımcı olacağım.');
+            showToast('Eğitimim modu açıldı: ' + subject.name);
+          });
+          grid.append(button);
+        });
+        featureBody.append(grid);
+        const off = document.createElement('button');
+        off.type = 'button';
+        off.className = 'history-action';
+        off.style.width = '100%';
+        off.style.marginTop = '10px';
+        off.textContent = 'Eğitimim modunu kapat';
+        off.addEventListener('click', () => { studyMode = false; studySubject = ''; closeFeature(); setMode('', 'SİSTEM HAZIR'); showToast('Eğitimim modu kapatıldı.'); });
+        featureBody.append(off);
+        const note = document.createElement('p');
+        note.className = 'feature-note';
+        note.textContent = 'Eğitimim modunda Yapay Zeka Saat doğrudan cevabı vermek yerine önce düşündürücü ipuçları ve küçük sorular sunar.';
+        featureBody.append(note);
+      }
+
       function updateClock() {
         const now = new Date();
         const time = new Intl.DateTimeFormat('tr-TR', {
-          hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+          hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
         }).format(now);
         renderDigitalTime(clockLeft, time);
         renderDigitalTime(clockRight, time);
@@ -601,6 +883,11 @@
       setInterval(updateClock, 1000);
       checkApiConnection();
       renderHistory();
+      updateProfileLabel();
+      applyTheme(currentProfile() ? (currentProfile().theme || 'neon') : 'neon', false);
+      if (!currentProfile()) {
+        setTimeout(() => openFeature('Öğrenci profili oluştur', 'Her öğrenci için ayrı bir profil aç.', renderProfiles), 450);
+      }
       if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
 
       function scheduleBlink() {
@@ -684,7 +971,10 @@
         }
       }
       async function askAI(question) {
-        chatHistory.push({ role: 'user', content: question });
+        const prompt = studyMode
+          ? 'EĞİTİMİM MODU (' + studySubject + '). Öğrenci ilkokul 5. sınıf düzeyinde. Yaşına uygun, güvenli ve teşvik edici ol. Cevabı hemen verme; önce bir ipucu veya düşündürücü soru sun. Öğrenci zorlanırsa adım adım açıkla. Kısa ve anlaşılır Türkçe kullan. Öğrencinin sorusu: ' + question
+          : question;
+        chatHistory.push({ role: 'user', content: prompt });
         chatHistory = chatHistory.slice(-10);
         saveHistoryMessage('user', question);
         setMode('thinking', 'YAPAY ZEKA SAAT DÜŞÜNÜYOR');
@@ -825,6 +1115,11 @@
         }
       }
 
+      $('themeBtn').addEventListener('click', () => openFeature('Tema seç', 'Saatinin görünümünü seç. Seçimin öğrenci profiline kaydedilir.', renderThemeChoices));
+      $('profileBtn').addEventListener('click', () => openFeature('Öğrenci profilleri', 'Her öğrenci kendi sohbet geçmişi ve temasını kullanır.', renderProfiles));
+      $('studyBtn').addEventListener('click', () => openFeature('Eğitimim modu', 'Bir ders seç ve yapay zekâ ile çalışmaya başla.', renderStudyChoices));
+      $('featureCloseBtn').addEventListener('click', closeFeature);
+      featureOverlay.addEventListener('click', event => { if (event.target === featureOverlay) closeFeature(); });
       $('historyBtn').addEventListener('click', () => {
         if (historyDrawer.classList.contains('open')) closeHistory();
         else openHistory();
