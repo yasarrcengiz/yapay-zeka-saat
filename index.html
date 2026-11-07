@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#020707">
-  <meta name="description" content="AI-WATCH: Neon yüzlü, canlı saat ve sesli etkileşimli dijital asistan arayüzü.">
+  <meta name="description" content="Yapay Zeka Saat: Neon yüzlü, canlı saat ve sesli etkileşimli dijital asistan.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="AI-WATCH">
+  <meta name="apple-mobile-web-app-title" content="Yapay Zeka Saat">
   <meta name="format-detection" content="telephone=no">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <title>AI-WATCH</title>
+  <title>Yapay Zeka Saat</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <style>
@@ -320,6 +320,44 @@
       .reply-panel { bottom: calc(88px + env(safe-area-inset-bottom)); }
       .controls { bottom: calc(24px + env(safe-area-inset-bottom)); }
     }
+
+    .history-backdrop { position: fixed; inset: 0; z-index: 14; display: none; background: rgba(0, 4, 7, .38); backdrop-filter: blur(2px); }
+    .history-backdrop.show { display: block; }
+    .history-drawer {
+      position: fixed; z-index: 15; top: max(72px, calc(env(safe-area-inset-top) + 58px));
+      right: 18px; bottom: calc(104px + var(--safe-bottom)); width: min(350px, calc(100vw - 36px));
+      display: flex; flex-direction: column; padding: 17px;
+      border: 1px solid rgba(0, 235, 255, .34); border-radius: 19px;
+      background: linear-gradient(160deg, rgba(2, 22, 27, .98), rgba(0, 7, 10, .98));
+      box-shadow: 0 0 38px rgba(0, 208, 235, .18), inset 0 0 24px rgba(0, 210, 235, .035);
+      transform: translateX(calc(100% + 30px)); visibility: hidden;
+      transition: transform .24s ease, visibility .24s ease;
+    }
+    .history-drawer.open { transform: translateX(0); visibility: visible; }
+    .history-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid rgba(0, 220, 240, .13); }
+    .history-kicker { color: rgba(92, 224, 236, .55); font-size: 8px; letter-spacing: .24em; font-weight: 800; }
+    .history-heading { margin-top: 5px; color: #cfffff; font-size: 17px; font-weight: 750; }
+    .history-close { width: 34px; height: 34px; border: 1px solid rgba(0, 230, 245, .26); border-radius: 50%; color: #8ffaff; background: rgba(0, 30, 36, .75); font-size: 23px; cursor: pointer; }
+    .history-actions { display: flex; gap: 8px; padding: 13px 0 10px; }
+    .history-action { min-height: 35px; padding: 0 11px; border: 1px solid rgba(0, 225, 245, .25); border-radius: 10px; color: #9efaff; background: rgba(0, 31, 37, .7); font-size: 10px; font-weight: 700; cursor: pointer; }
+    .history-action.primary { flex: 1; color: #001114; border-color: #00ddea; background: #00ddea; }
+    .history-list { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 8px; padding: 3px 2px 8px; overscroll-behavior: contain; }
+    .history-item { width: 100%; text-align: left; padding: 11px 12px; border: 1px solid rgba(0, 218, 240, .14); border-radius: 12px; color: #caffff; background: rgba(0, 12, 16, .76); cursor: pointer; }
+    .history-item.active { border-color: rgba(0, 244, 255, .72); background: rgba(0, 65, 76, .42); box-shadow: 0 0 16px rgba(0, 225, 245, .10); }
+    .history-item-title { display: block; color: #b8ffff; font-size: 12px; font-weight: 700; line-height: 1.35; }
+    .history-item-preview { display: block; margin-top: 5px; color: rgba(177, 225, 230, .62); font-size: 10px; line-height: 1.4; }
+    .history-item-time { display: block; margin-top: 7px; color: rgba(80, 203, 214, .48); font-size: 9px; }
+    .history-empty { margin: auto 8px; color: rgba(179, 225, 230, .62); font-size: 12px; line-height: 1.6; text-align: center; }
+    .history-private { margin: 9px 0 0; padding-top: 10px; border-top: 1px solid rgba(0, 220, 240, .12); color: rgba(123, 190, 198, .48); font-size: 9px; line-height: 1.45; }
+    .speak-again-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; margin-top: 11px; min-height: 32px; padding: 0 13px; border: 1px solid rgba(0, 237, 250, .42); border-radius: 999px; color: #aaffff; background: rgba(0, 61, 70, .48); font-size: 10px; font-weight: 800; letter-spacing: .07em; cursor: pointer; }
+    .speak-again-btn:active { background: rgba(0, 190, 210, .35); }
+    body.history-open .face-stage { width: min(60vw, 680px); transform: translateX(-155px) translateY(-2.5vh); }
+    body.history-open .history-toggle { color: #001014; background: var(--cyan); box-shadow: 0 0 18px var(--cyan); }
+    @media (max-width: 700px) {
+      .history-drawer { right: 8px; top: max(66px, calc(env(safe-area-inset-top) + 54px)); bottom: calc(102px + env(safe-area-inset-bottom)); width: min(340px, calc(100vw - 16px)); }
+      body.history-open .face-stage { width: min(94vw, 510px); transform: translateY(-2vh); }
+    }
+
     @keyframes eye-breathe { 0%,100% { filter: brightness(.94); } 50% { filter: brightness(1.1); } }
     @keyframes colon-pulse { to { opacity: .35; } }
     @keyframes talk-mouth { from { transform: scaleY(.55) scaleX(.84); } to { transform: scaleY(1.25) scaleX(1.04); } }
@@ -345,8 +383,8 @@
 </head>
 <body>
   <main class="app" id="app">
-    <div class="brand">A I — W A T C H</div>
-    <div class="mode-note">YOUR POCKET AI COMPANION</div>
+    <div class="brand">Y A P A Y&nbsp; Z E K A&nbsp; S A A T</div>
+    <div class="mode-note">DİJİTAL YARDIMCIN</div>
     <section class="face-stage" aria-label="Neon robot saat yüzü">
       <div class="eyes">
         <div class="eye" aria-label="Sol göz saati"><span class="clock" id="clockLeft" aria-label="Saat 00:00"></span></div>
@@ -360,6 +398,9 @@
     <div class="status" id="status" aria-live="polite">SİSTEM HAZIR</div>
     <div class="reply-panel" id="reply" role="status"></div>
     <div class="controls" aria-label="Uygulama kontrolleri">
+      <button class="control-btn" id="historyBtn" aria-label="Konuşma geçmişi" title="Konuşma geçmişi" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
+      </button>
       <button class="control-btn" id="fullscreenBtn" aria-label="Tam ekran" title="Tam ekran">
         <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
       </button>
@@ -371,10 +412,23 @@
       </button>
     </div>
     <div class="hint" id="hint">KONUŞMAK İÇİN MİKROFONA DOKUN</div>
-    <section class="login-overlay" id="loginOverlay" hidden aria-label="AI-WATCH giriş">
+    <div class="history-backdrop" id="historyBackdrop"></div>
+    <aside class="history-drawer" id="historyDrawer" aria-label="Konuşma Geçmişi" aria-hidden="true">
+      <div class="history-head">
+        <div><div class="history-kicker">YAPAY ZEKA SAAT</div><div class="history-heading">Konuşma Geçmişi</div></div>
+        <button class="history-close" id="historyCloseBtn" type="button" aria-label="Geçmişi kapat">×</button>
+      </div>
+      <div class="history-actions">
+        <button class="history-action primary" id="newChatBtn" type="button">＋ Yeni sohbet</button>
+        <button class="history-action" id="clearHistoryBtn" type="button">Geçmişi sil</button>
+      </div>
+      <div class="history-list" id="historyList"><p class="history-empty">Henüz kayıtlı konuşma yok. İlk sorunu sorduğunda burada görünecek.</p></div>
+      <p class="history-private">Konuşmalar yalnızca bu cihazın tarayıcısında saklanır. Ortak cihazlarda ders sonunda geçmişi temizle.</p>
+    </aside>
+    <section class="login-overlay" id="loginOverlay" hidden aria-label="Yapay Zeka Saat giriş">
       <form class="login-card" id="loginForm">
-        <div class="login-title">AI — WATCH</div>
-        <p class="login-copy">Bu AI-WATCH alanı parola ile korunuyor. Devam etmek için uygulama parolanı gir.</p>
+        <div class="login-title">YAPAY ZEKA SAAT</div>
+        <p class="login-copy">Bu Yapay Zeka Saat alanı parola ile korunuyor. Devam etmek için uygulama parolanı gir.</p>
         <input class="login-input" id="loginPassword" type="password" autocomplete="current-password" placeholder="Uygulama parolası" required maxlength="160">
         <button class="login-submit" id="loginSubmit" type="submit">GİRİŞ YAP</button>
         <div class="login-error" id="loginError" aria-live="polite"></div>
@@ -398,6 +452,14 @@
       const loginPassword = $('loginPassword');
       const loginError = $('loginError');
       const loginSubmit = $('loginSubmit');
+      const historyBtn = $('historyBtn');
+      const historyDrawer = $('historyDrawer');
+      const historyBackdrop = $('historyBackdrop');
+      const historyList = $('historyList');
+      const HISTORY_KEY = 'yapay-zeka-saat-history-v1';
+      let conversations = loadConversations();
+      let activeConversationId = null;
+      let lastAnswer = '';
       let recognition = null;
       let listening = false;
       let speaking = false;
@@ -428,6 +490,105 @@
         }).join('');
         target.setAttribute('aria-label', `Saat ${time}`);
       }
+
+      function loadConversations() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+          return Array.isArray(saved) ? saved.filter(item => item && Array.isArray(item.messages)) : [];
+        } catch (_) { return []; }
+      }
+      function saveConversations() {
+        try { localStorage.setItem(HISTORY_KEY, JSON.stringify(conversations.slice(0, 40))); }
+        catch (_) { showToast('Konuşma geçmişi bu cihazda saklanamadı.'); }
+      }
+      function activeConversation() {
+        return conversations.find(item => item.id === activeConversationId) || null;
+      }
+      function renderHistory() {
+        historyList.replaceChildren();
+        const ordered = conversations.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        if (!ordered.length) {
+          const empty = document.createElement('p');
+          empty.className = 'history-empty';
+          empty.textContent = 'Henüz kayıtlı konuşma yok. İlk sorunu sorduğunda burada görünecek.';
+          historyList.append(empty);
+          return;
+        }
+        ordered.forEach(item => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'history-item' + (item.id === activeConversationId ? ' active' : '');
+          const title = document.createElement('span');
+          title.className = 'history-item-title';
+          title.textContent = item.title || 'Yeni sohbet';
+          const lastMessage = item.messages[item.messages.length - 1];
+          const preview = document.createElement('span');
+          preview.className = 'history-item-preview';
+          preview.textContent = lastMessage ? lastMessage.content.slice(0, 88) : 'Henüz mesaj yok';
+          const time = document.createElement('span');
+          time.className = 'history-item-time';
+          time.textContent = item.updatedAt ? new Intl.DateTimeFormat('tr-TR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(item.updatedAt)) : '';
+          button.append(title, preview, time);
+          button.addEventListener('click', () => openConversation(item.id));
+          historyList.append(button);
+        });
+      }
+      function saveHistoryMessage(role, content) {
+        let item = activeConversation();
+        if (!item) {
+          item = { id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2), title: 'Yeni sohbet', createdAt: Date.now(), updatedAt: Date.now(), messages: [] };
+          conversations.unshift(item);
+          activeConversationId = item.id;
+        }
+        if (role === 'user' && !item.messages.some(message => message.role === 'user')) {
+          item.title = content.length > 48 ? content.slice(0, 48) + '…' : content;
+        }
+        item.messages.push({ role, content, createdAt: Date.now() });
+        item.messages = item.messages.slice(-40);
+        item.updatedAt = Date.now();
+        conversations = conversations.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).slice(0, 40);
+        saveConversations();
+        renderHistory();
+      }
+      function openConversation(id) {
+        const item = conversations.find(entry => entry.id === id);
+        if (!item) return;
+        activeConversationId = id;
+        chatHistory = item.messages.slice(-10).map(message => ({ role: message.role, content: message.content }));
+        const answer = item.messages.slice().reverse().find(message => message.role === 'assistant');
+        lastAnswer = answer ? answer.content : '';
+        if (lastAnswer) showReply(lastAnswer, true);
+        else showReply('Bu konuşmada henüz bir yanıt yok.');
+        setMode('', 'GEÇMİŞ SOHBET');
+        closeHistory();
+        renderHistory();
+      }
+      function createNewConversation() {
+        activeConversationId = null;
+        chatHistory = [];
+        lastAnswer = '';
+        showReply('Yeni sohbet hazır. Bana merak ettiğin bir şeyi sorabilirsin.');
+        setMode('', 'YENİ SOHBET');
+        closeHistory();
+      }
+      function openHistory() {
+        historyDrawer.classList.add('open');
+        historyBackdrop.classList.add('show');
+        historyDrawer.setAttribute('aria-hidden', 'false');
+        historyBtn.classList.add('history-toggle');
+        historyBtn.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('history-open');
+        renderHistory();
+      }
+      function closeHistory() {
+        historyDrawer.classList.remove('open');
+        historyBackdrop.classList.remove('show');
+        historyDrawer.setAttribute('aria-hidden', 'true');
+        historyBtn.classList.remove('history-toggle');
+        historyBtn.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('history-open');
+      }
+
       function updateClock() {
         const now = new Date();
         const time = new Intl.DateTimeFormat('tr-TR', {
@@ -439,6 +600,8 @@
       updateClock();
       setInterval(updateClock, 1000);
       checkApiConnection();
+      renderHistory();
+      if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
 
       function scheduleBlink() {
         clearTimeout(blinkTimer);
@@ -462,37 +625,68 @@
         if (mode) document.body.classList.add(mode);
         status.textContent = message;
       }
-      function showReply(text) {
-        reply.textContent = text;
+      function showReply(text, canSpeak = false) {
+        reply.replaceChildren();
+        const message = document.createElement('div');
+        message.textContent = text;
+        reply.append(message);
+        if (canSpeak && text) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'speak-again-btn';
+          button.textContent = '🔊 SESLİ DİNLE';
+          button.addEventListener('click', () => speak(lastAnswer || text));
+          reply.append(button);
+        }
         reply.classList.add('show');
         clearTimeout(replyTimer);
-        replyTimer = setTimeout(() => reply.classList.remove('show'), 8500);
+        replyTimer = setTimeout(() => reply.classList.remove('show'), 15000);
       }
       function speak(text) {
-        if (!('speechSynthesis' in window)) {
-          showReply(text);
-          setMode('', 'SİSTEM HAZIR');
+        lastAnswer = text;
+        showReply(text, true);
+        if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+          setMode('', 'YANIT HAZIR');
+          showToast('Bu tarayıcı sesli okumayı desteklemiyor.');
           return;
         }
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'tr-TR';
-        utterance.rate = 1;
-        utterance.pitch = 1.04;
-        const voices = window.speechSynthesis.getVoices();
-        const turkishVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('tr'));
-        if (turkishVoice) utterance.voice = turkishVoice;
-        utterance.onstart = () => { speaking = true; setMode('speaking', 'KONUŞUYORUM'); };
-        utterance.onend = utterance.onerror = () => {
+        const synth = window.speechSynthesis;
+        try {
+          synth.cancel();
+          synth.resume();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = 'tr-TR';
+          utterance.rate = 0.94;
+          utterance.pitch = 1.02;
+          utterance.volume = 1;
+          const voices = synth.getVoices();
+          const turkishVoice = voices.find(v => v.lang && /^tr[-_]/i.test(v.lang)) || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('tr'));
+          if (turkishVoice) utterance.voice = turkishVoice;
+          utterance.onstart = () => { speaking = true; setMode('speaking', 'KONUŞUYORUM'); };
+          utterance.onend = () => { speaking = false; setMode('', 'SİSTEM HAZIR'); };
+          utterance.onerror = (event) => {
+            speaking = false;
+            setMode('', 'YANIT HAZIR');
+            if (event && !['canceled', 'interrupted'].includes(event.error)) {
+              showToast('Ses otomatik başlamadıysa yanıtın altındaki SESLİ DİNLE düğmesine dokun.');
+            }
+          };
+          synth.speak(utterance);
+          setTimeout(() => {
+            if (lastAnswer === text && !speaking && !synth.speaking && !synth.pending) {
+              showToast('Sesi duymadıysan yanıtın altındaki SESLİ DİNLE düğmesine dokun.');
+            }
+          }, 1400);
+        } catch (_) {
           speaking = false;
-          setMode('', 'SİSTEM HAZIR');
-        };
-        showReply(text);
-        window.speechSynthesis.speak(utterance);
+          setMode('', 'YANIT HAZIR');
+          showToast('Ses açılamadı. Yanıtın altındaki SESLİ DİNLE düğmesine dokun.');
+        }
       }
       async function askAI(question) {
         chatHistory.push({ role: 'user', content: question });
         chatHistory = chatHistory.slice(-10);
+        saveHistoryMessage('user', question);
         setMode('thinking', 'AI-WATCH DÜŞÜNÜYOR');
         showReply('Sorunu düşünüyorum...');
         if (activeRequest) activeRequest.abort();
@@ -514,6 +708,7 @@
           if (!answer) throw new Error('AI-WATCH yanıt alamadı. Bir kez daha deneyebilir misin?');
           chatHistory.push({ role: 'assistant', content: answer });
           chatHistory = chatHistory.slice(-10);
+          saveHistoryMessage('assistant', answer);
           speak(answer);
         } catch (error) {
           if (error.name === 'AbortError') return;
@@ -552,7 +747,7 @@
           if (!response.ok) throw new Error(data.error || 'Giriş yapılamadı. Parolayı kontrol et.');
           closeLogin();
           await checkApiConnection();
-          showToast('AI-WATCH oturumu açıldı.');
+          showToast('Yapay Zeka Saat oturumu açıldı.');
         } catch (error) {
           loginError.textContent = error.message || 'Giriş yapılamadı.';
         } finally {
@@ -584,7 +779,7 @@
       function startListening() {
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SpeechRecognition) {
-          const typedQuestion = window.prompt("Bu tarayıcı mikrofonla yazıya dönüştürmeyi desteklemiyor. AI-WATCH için sorunu yazabilirsin:");
+          const typedQuestion = window.prompt("Bu tarayıcı mikrofonla yazıya dönüştürmeyi desteklemiyor. Yapay Zeka Saat için sorunu yazabilirsin:");
           if (typedQuestion && typedQuestion.trim()) askAI(typedQuestion.trim());
           else showToast('Sesli tanıma desteklenmiyor. İstersen sorunu yazarak gönderebilirsin.');
           return;
@@ -630,6 +825,21 @@
         }
       }
 
+      $('historyBtn').addEventListener('click', () => {
+        if (historyDrawer.classList.contains('open')) closeHistory();
+        else openHistory();
+      });
+      $('historyCloseBtn').addEventListener('click', closeHistory);
+      historyBackdrop.addEventListener('click', closeHistory);
+      $('newChatBtn').addEventListener('click', createNewConversation);
+      $('clearHistoryBtn').addEventListener('click', () => {
+        if (!conversations.length) { showToast('Silinecek konuşma geçmişi yok.'); return; }
+        if (window.confirm('Bu cihazdaki tüm konuşma geçmişi silinsin mi?')) {
+          conversations = []; activeConversationId = null; chatHistory = []; lastAnswer = '';
+          saveConversations(); renderHistory(); showReply('Konuşma geçmişi temizlendi. Yeni bir sohbet başlatabilirsin.');
+        }
+      });
+
       micBtn.addEventListener('click', () => {
         if (listening) stopListening();
         else {
@@ -668,7 +878,7 @@
           showToast('Tarayıcı menüsünü açıp “Uygulamayı yükle” veya “Ana ekrana ekle”yi seç.');
         }
       });
-      window.addEventListener('appinstalled', () => showToast('AI-WATCH ana ekrana eklendi!'));
+      window.addEventListener('appinstalled', () => showToast('Yapay Zeka Saat ana ekrana eklendi!'));
 
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         window.addEventListener('load', () => {
