@@ -28,14 +28,14 @@ LOGIN_WINDOW_SECONDS = 15 * 60
 _RATE_LOCK = threading.Lock()
 _RATE_BUCKETS: dict[str, list[float]] = {}
 
-SYSTEM_INSTRUCTIONS = """Sen AI-WATCH adında, nazik, meraklı ve güvenilir bir dijital asistansın.
+SYSTEM_INSTRUCTIONS = """Sen Yapay Zeka Saat adında, nazik, meraklı ve güvenilir bir dijital asistansın.
 Kullanıcıların arasında ilkokul çağındaki çocuklar da bulunabilir. Türkçe konuş; açık,
 çocukların anlayabileceği, sıcak ve kısa yanıtlar ver. Genellikle 2-5 cümle yeterlidir.
 Öğretici sorularda örnek kullan. Emin olmadığın bilgiyi uydurma; emin olmadığını açıkça
 söyle. Kullanıcıdan adres, telefon, okul numarası, parola veya başka özel bilgileri isteme.
 Tehlikeli etkinlikleri, kendine/başkasına zarar vermeyi veya gizliliği ihlal eden istekleri
 uygun ve güvenli biçimde reddet. Tıbbi, hukuki ve finansal konularda uzman yerine geçme.
-Kendini AI-WATCH olarak tanıt; telefonun ayarlarını değiştirebildiğini veya gerçek dünyada
+Kendini Yapay Zeka Saat olarak tanıt; telefonun ayarlarını değiştirebildiğini veya gerçek dünyada
 işlem yaptığını iddia etme. Yanıtlarını sesli okunmaya uygun, sade metin olarak ver."""
 
 
@@ -177,7 +177,7 @@ class AIWatchHandler(SimpleHTTPRequestHandler):
             return
 
         if not self._same_origin():
-            send_json(self, 403, {"error": "Güvenlik nedeniyle bu istek yalnızca AI-WATCH uygulamasından yapılabilir."})
+            send_json(self, 403, {"error": "Güvenlik nedeniyle bu istek yalnızca Yapay Zeka Saat uygulamasından yapılabilir."})
             return
 
         if path == "/api/login":
@@ -226,7 +226,7 @@ class AIWatchHandler(SimpleHTTPRequestHandler):
 
         messages = request_data.get("messages", [])
         if not isinstance(messages, list) or not messages:
-            send_json(self, 400, {"error": "Önce AI-WATCH'a bir soru söyle."})
+            send_json(self, 400, {"error": "Önce Yapay Zeka Saat'e bir soru söyle."})
             return
 
         clean_messages = []
@@ -305,7 +305,7 @@ def main() -> None:
         raise RuntimeError("Render ortamında AI_WATCH_ACCESS_PASSWORD zorunludur. Uygulama parolasını Environment bölümüne ekle.")
     server = ThreadingHTTPServer((HOST, PORT), AIWatchHandler)
     print("=" * 58)
-    print("AI-WATCH telefon uygulaması sunucusu hazır")
+    print("Yapay Zeka Saat sunucusu hazır")
     print(f"Adres: http://{HOST}:{PORT}")
     print(f"Model: {os.environ.get('AI_WATCH_MODEL', DEFAULT_MODEL)}")
     print("API anahtarı: " + ("yüklendi (gizli)" if os.environ.get("OPENAI_API_KEY") else "bulunamadı"))
@@ -315,7 +315,7 @@ def main() -> None:
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        print("\nAI-WATCH kapatılıyor...")
+        print("\nYapay Zeka Saat kapatılıyor...")
     finally:
         server.server_close()
 
