@@ -687,7 +687,7 @@
         chatHistory.push({ role: 'user', content: question });
         chatHistory = chatHistory.slice(-10);
         saveHistoryMessage('user', question);
-        setMode('thinking', 'AI-WATCH DÜŞÜNÜYOR');
+        setMode('thinking', 'YAPAY ZEKA SAAT DÜŞÜNÜYOR');
         showReply('Sorunu düşünüyorum...');
         if (activeRequest) activeRequest.abort();
         activeRequest = new AbortController();
@@ -705,7 +705,7 @@
           }
           if (!response.ok) throw new Error(data.error || `Bağlantı hatası (HTTP ${response.status}).`);
           const answer = (data.reply || '').trim();
-          if (!answer) throw new Error('AI-WATCH yanıt alamadı. Bir kez daha deneyebilir misin?');
+          if (!answer) throw new Error('Yapay Zeka Saat yanıt alamadı. Bir kez daha deneyebilir misin?');
           chatHistory.push({ role: 'assistant', content: answer });
           chatHistory = chatHistory.slice(-10);
           saveHistoryMessage('assistant', answer);
