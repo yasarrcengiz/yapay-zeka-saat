@@ -1,7 +1,7 @@
-const CACHE_NAME = 'yapay-zeka-saat-v5';
+const CACHE_NAME = 'yapay-zeka-saat-v6';
 const APP_FILES = [
   '/', '/index.html', '/manifest.webmanifest', '/icon.svg',
-  '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'
+  '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/doga-koleji-logo.svg'
 ];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));
