@@ -364,7 +364,19 @@
     body[data-theme="fenerbahce"] { --cyan:#ffe34d; --cyan-soft:#f0c500; --cyan-deep:#123267; --theme-secondary:#09285a; --eye-glow:0 0 7px rgba(255,227,77,.95),0 0 22px rgba(255,210,0,.7),0 0 50px rgba(0,75,160,.38); background:radial-gradient(ellipse at 50% 45%,rgba(13,48,100,.22),transparent 46%),#02040a; }
     body[data-theme="galatasaray"] { --cyan:#ffd34d; --cyan-soft:#f1b900; --cyan-deep:#991c28; --theme-secondary:#941d2d; --eye-glow:0 0 7px rgba(255,211,77,.95),0 0 22px rgba(241,185,0,.68),0 0 48px rgba(200,32,52,.4); background:radial-gradient(ellipse at 50% 45%,rgba(130,20,35,.2),transparent 45%),#080304; }
     body[data-theme="besiktas"] { --cyan:#f3f7fb; --cyan-soft:#cbd5df; --cyan-deep:#687582; --theme-secondary:#515b66; --eye-glow:0 0 7px rgba(255,255,255,.92),0 0 22px rgba(210,225,238,.65),0 0 48px rgba(160,180,200,.32); background:radial-gradient(ellipse at 50% 45%,rgba(120,140,160,.13),transparent 45%),#020304; }
-    body[data-theme="doga"] { --cyan:#4bdcff; --cyan-soft:#23afe0; --cyan-deep:#09518c; --theme-secondary:#f4c542; --eye-glow:0 0 7px rgba(75,220,255,.95),0 0 22px rgba(35,175,224,.72),0 0 48px rgba(0,95,165,.42); background:radial-gradient(ellipse at 50% 45%,rgba(0,90,155,.2),transparent 45%),#020711; }
+    body[data-theme="doga"] { --cyan:#b2db17; --cyan-soft:#83b916; --cyan-deep:#286e1f; --theme-secondary:#286e1f; --eye-glow:0 0 7px rgba(178,219,23,.96),0 0 22px rgba(131,185,22,.76),0 0 48px rgba(40,110,31,.5); background:radial-gradient(ellipse at 50% 45%,rgba(40,110,31,.24),transparent 46%),#020803; }
+    .doga-brand-logo { display:none; position:absolute; z-index:2; top:calc(max(22px, env(safe-area-inset-top)) + 28px); left:50%; transform:translateX(-50%); height:56px; width:auto; object-fit:contain; filter:drop-shadow(0 0 12px rgba(80,180,30,.24)); }
+    body[data-theme="doga"] .doga-brand-logo { display:block; }
+    body[data-theme="doga"] .mode-note { top:calc(max(22px, env(safe-area-inset-top)) + 90px); color:rgba(178,219,23,.62); }
+    body[data-theme="doga"] .active-profile-label { top:calc(max(22px, env(safe-area-inset-top)) + 106px); color:rgba(178,219,23,.72); }
+    body[data-theme="doga"] .history-drawer, body[data-theme="doga"] .feature-card { border-color:rgba(178,219,23,.38); }
+    body[data-theme="doga"] .history-action.primary, body[data-theme="doga"] .feature-primary { background:#b2db17; border-color:#b2db17; }
+    body[data-theme="doga"] .theme-choice.active { outline-color:#b2db17; }
+    @media (max-width:600px) {
+      body[data-theme="doga"] .doga-brand-logo { top:calc(max(18px, env(safe-area-inset-top)) + 23px); height:42px; }
+      body[data-theme="doga"] .mode-note { top:calc(max(18px, env(safe-area-inset-top)) + 72px); }
+      body[data-theme="doga"] .active-profile-label { top:calc(max(18px, env(safe-area-inset-top)) + 86px); }
+    }
     body[data-theme] .eye { border-color:var(--cyan); box-shadow:inset 0 0 18px color-mix(in srgb,var(--cyan) 14%,transparent),var(--eye-glow); }
     body[data-theme] .eye::before { border-color:color-mix(in srgb,var(--cyan) 30%,transparent); box-shadow:0 0 24px color-mix(in srgb,var(--cyan) 48%,transparent),inset 0 0 18px color-mix(in srgb,var(--cyan) 24%,transparent); }
     body[data-theme] .eye::after { background:radial-gradient(ellipse,color-mix(in srgb,var(--cyan) 16%,transparent),transparent 70%); }
@@ -441,6 +453,7 @@
 <body>
   <main class="app" id="app">
     <div class="brand">Y A P A Y&nbsp; Z E K A&nbsp; S A A T</div>
+    <img class="doga-brand-logo" src="/doga-koleji-logo.svg" alt="Doğa Koleji logosu">
     <div class="active-profile-label" id="activeProfileLabel">ÖĞRENCİ PROFİLİ SEÇ</div>
     <div class="mode-note">DİJİTAL YARDIMCIN</div>
     <section class="face-stage" aria-label="Neon robot saat yüzü">
@@ -541,7 +554,7 @@
         { id:'fenerbahce', name:'Fenerbahçe', detail:'Lacivert ve sarı', color:'#ffe34d', secondary:'#09285a' },
         { id:'galatasaray', name:'Galatasaray', detail:'Kırmızı ve sarı', color:'#ffd34d', secondary:'#941d2d' },
         { id:'besiktas', name:'Beşiktaş', detail:'Siyah ve beyaz', color:'#f3f7fb', secondary:'#515b66' },
-        { id:'doga', name:'Doğa Koleji', detail:'Mavi ve altın vurgular', color:'#4bdcff', secondary:'#f4c542' }
+        { id:'doga', name:'Doğa Koleji', detail:'Orman yeşili ve açık yeşil', color:'#b2db17', secondary:'#286e1f' }
       ];
       const STUDY_SUBJECTS = [
         { name:'Matematik', icon:'➗', detail:'Problem çöz ve ipuçları al', prompt:'Matematik çalışalım. 5. sınıf seviyesinde, adım adım ipuçları ver; hemen sonucu söyleme.' },
