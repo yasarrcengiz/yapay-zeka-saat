@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "AI-WATCH | Yapay Zekâ Asistanı",
-  "short_name": "AI-WATCH",
-  "description": "Neon yüzlü, canlı saat ve sesli etkileşimli yapay zekâ asistanı.",
+  "name": "Yapay Zeka Saat",
+  "short_name": "Yapay Zeka Saat",
+  "description": "Neon yüzlü, konuşan dijital yapay zekâ saati.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
