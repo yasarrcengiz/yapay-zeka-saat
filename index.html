@@ -764,7 +764,7 @@
               id: profile.id,
               token: profile.serverToken,
               role,
-              content: String(content).slice(0, 1800),
+              content: role === 'user' ? 'Öğrenci soru etkinliği' : 'Yapay Zeka Saat yanıt etkinliği',
               message_id: messageId
             })
           });
@@ -922,7 +922,7 @@
         featureBody.append(form);
         const note = document.createElement('p');
         note.className = 'feature-note';
-        note.textContent = 'Gizlilik: Gerçek soyad, telefon, okul numarası veya fotoğraf kullanma. Takma adın, temanın ve bu uygulamadaki soru-cevapların öğretmen hesabından görüntülenebilir.';
+        note.textContent = 'Gizlilik: Gerçek soyad, telefon, okul numarası veya fotoğraf kullanma. Öğretmenin takma adını, temanı ve kullanım sayını görebilir; soru ve yanıt metinlerin ortak veritabanına kaydedilmez.';
         featureBody.append(note);
       }
       function renderStudyChoices() {
