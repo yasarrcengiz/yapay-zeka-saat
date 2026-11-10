@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06110b">
+<title>Yapay Zeka Saat | Öğretmen Paneli</title>
+<style>
+:root{color-scheme:dark;--green:#b2db17;--deep:#286e1f;--line:rgba(178,219,23,.2);--muted:#9bb29b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,rgba(40,110,31,.2),transparent 45%),#030805;color:#eaffea;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}.wrap{width:min(1180px,calc(100% - 28px));margin:0 auto;padding:28px 0 48px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{font-size:11px;letter-spacing:.3em;color:#c4e66a}.title{font-size:26px;font-weight:800;margin:7px 0 4px}.sub{font-size:13px;color:var(--muted)}
+.card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(9,27,13,.96),rgba(3,10,6,.98));box-shadow:0 12px 38px rgba(0,0,0,.25)}
+.login{width:min(430px,100%);margin:9vh auto;padding:24px}.login h1{margin:0 0 8px;font-size:23px}.login p{color:var(--muted);font-size:13px;line-height:1.55}
+input{width:100%;padding:13px 14px;margin:10px 0;border-radius:11px;border:1px solid rgba(178,219,23,.3);background:#020704;color:#efffe8;outline:none}input:focus{border-color:var(--green)}
+.btn{border:1px solid rgba(178,219,23,.35);background:#0d1d0c;color:#dfffac;border-radius:10px;padding:10px 14px;font-size:12px;font-weight:750;cursor:pointer}.btn.primary{background:var(--green);border-color:var(--green);color:#142000}.btn:disabled{opacity:.5;cursor:wait}
+.error{min-height:20px;color:#ffb1a4;font-size:12px}.notice{border:1px solid rgba(255,196,66,.25);background:rgba(120,83,12,.12);color:#e8d6a0;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.5;margin:18px 0}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0}.toolbar input{flex:1;min-width:180px;margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{padding:16px}.stat b{display:block;font-size:27px;color:var(--green)}.stat span{font-size:11px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:16px;align-items:start}.panel{padding:16px}.panel h2{margin:0 0 12px;font-size:16px}.list{display:flex;flex-direction:column;gap:8px;max-height:65vh;overflow:auto}.profile{width:100%;text-align:left;border:1px solid rgba(178,219,23,.14);border-radius:12px;padding:12px;background:#071008;color:#eaffea;cursor:pointer}.profile.active{border-color:var(--green);background:rgba(40,110,31,.2)}.profile strong{display:block;font-size:13px}.profile small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.empty{padding:26px 12px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}.detail-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:12px}.detail-name{font-size:19px;font-weight:800}.meta{color:var(--muted);font-size:11px;margin-top:5px}.messages{display:flex;flex-direction:column;gap:10px;max-height:65vh;overflow:auto}.message{padding:12px;border-radius:12px;border:1px solid rgba(178,219,23,.13);background:#071008}.message .role{font-size:9px;letter-spacing:.12em;color:var(--green);font-weight:800;margin-bottom:7px}.message .content{font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.message time{display:block;margin-top:7px;color:#789077;font-size:9px}
+.hidden{display:none!important}.footer{margin-top:18px;color:#71866f;font-size:10px;line-height:1.5}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.list,.messages{max-height:42vh}.top{align-items:flex-start}.title{font-size:22px}.stat{padding:12px}.stat b{font-size:23px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section id="loginView" class="login card">
+    <div class="brand">Y A P A Y&nbsp; Z E K A&nbsp; S A A T</div>
+    <h1>Öğretmen Paneli</h1>
+    <p>Öğrenci profillerini ve uygulamada kaydedilen soru-cevapları görüntülemek için yönetici parolanla giriş yap.</p>
+    <form id="loginForm">
+      <label for="password" class="sub">Yönetici parolası</label>
+      <input id="password" type="password" autocomplete="current-password" required placeholder="Yönetici parolan">
+      <button class="btn primary" id="loginBtn" type="submit">GİRİŞ YAP</button>
+      <div id="loginError" class="error" role="alert"></div>
+    </form>
+    <div class="notice">Bu panel yalnızca yetkili öğretmen içindir. Öğrenci takma adları, tema tercihleri ve uygulama içindeki soru-cevap kayıtları burada görüntülenebilir.</div>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <header class="top">
+      <div><div class="brand">Y A P A Y&nbsp; Z E K A&nbsp; S A A T</div><div class="title">Öğretmen Paneli</div><div class="sub">Öğrenci profilleri ve kullanım kayıtları</div></div>
+      <button id="logoutBtn" class="btn">Güvenli çıkış</button>
+    </header>
+    <div class="notice">Gizlilik hatırlatması: Öğrencilerden gerçek soyad, telefon, adres veya okul numarası istemeyin. Kayıtları yalnızca eğitim amacıyla ve yetkili öğretmen olarak görüntüleyin.</div>
+    <div class="stats">
+      <div class="stat card"><b id="countProfiles">0</b><span>Öğrenci profili</span></div>
+      <div class="stat card"><b id="countMessages">0</b><span>Mesaj kaydı</span></div>
+      <div class="stat card"><b id="countActive">0</b><span>Son 7 günde aktif</span></div>
+    </div>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Öğrenci takma adı ara..." aria-label="Öğrenci ara">
+      <button id="refreshBtn" class="btn">Yenile</button>
+    </div>
+    <div class="layout">
+      <section class="panel card"><h2>Öğrenciler</h2><div id="profileList" class="list"><div class="empty">Kayıtlar yükleniyor...</div></div></section>
+      <section class="panel card"><div id="detailEmpty" class="empty">Detayları görmek için soldan bir öğrenci profili seç.</div>
+        <div id="detail" class="hidden">
+          <div class="detail-head"><div><div id="detailName" class="detail-name"></div><div id="detailMeta" class="meta"></div></div><span id="detailTheme" class="btn"></span></div>
+          <h2 style="font-size:14px">Soru-cevap geçmişi</h2>
+          <div id="messages" class="messages"></div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">Kayıtlar ortak veritabanında saklanır. Öğrenci verilerini sınıf dışı kişilerle paylaşmayın; gerekli olduğunda veri saklama süresini okul politikalarınıza göre yönetin.</div>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const themeNames = { neon:'Neon', minecraft:'Minecraft', fenerbahce:'Fenerbahçe', galatasaray:'Galatasaray', besiktas:'Beşiktaş', doga:'Doğa Koleji' };
+  let profiles = [];
+  let selectedId = null;
+  async function request(url, options={}) {
+    const response = await fetch(url, { credentials:'same-origin', ...options });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || 'İstek tamamlanamadı.');
+    return data;
+  }
+  function showLogin(message='') {
+    $('dashboard').classList.add('hidden');
+    $('loginView').classList.remove('hidden');
+    $('loginError').textContent = message;
+  }
+  function showDashboard() {
+    $('loginView').classList.add('hidden');
+    $('dashboard').classList.remove('hidden');
+  }
+  function formatDate(value) {
+    if (!value) return 'Henüz kayıt yok';
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? 'Tarih bilinmiyor' : new Intl.DateTimeFormat('tr-TR',{dateStyle:'medium',timeStyle:'short'}).format(date);
+  }
+  function renderProfiles() {
+    const term = $('search').value.trim().toLocaleLowerCase('tr-TR');
+    const list = $('profileList');
+    list.replaceChildren();
+    const filtered = profiles.filter(p => (p.name || '').toLocaleLowerCase('tr-TR').includes(term));
+    if (!filtered.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty';
+      empty.textContent = profiles.length ? 'Aramana uygun öğrenci bulunamadı.' : 'Henüz öğrenci profili kaydedilmedi. Öğrenciler uygulamada profil oluşturduğunda burada görünecek.';
+      list.append(empty);
+      return;
+    }
+    filtered.forEach(profile => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'profile' + (profile.id === selectedId ? ' active' : '');
+      const title = document.createElement('strong');
+      title.textContent = profile.name || 'Adsız öğrenci';
+      const meta = document.createElement('small');
+      meta.textContent = (themeNames[profile.theme] || 'Neon') + ' • ' + (profile.message_count || 0) + ' mesaj • Son kullanım: ' + formatDate(profile.last_active_at);
+      button.append(title,meta);
+      button.addEventListener('click', () => loadDetail(profile.id));
+      list.append(button);
+    });
+  }
+  function renderMessages(messages) {
+    const box = $('messages');
+    box.replaceChildren();
+    if (!messages.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty';
+      empty.textContent = 'Bu profilde henüz soru-cevap kaydı yok.';
+      box.append(empty);
+      return;
+    }
+    messages.forEach(message => {
+      const card = document.createElement('article');
+      card.className = 'message';
+      const role = document.createElement('div');
+      role.className = 'role';
+      role.textContent = message.role === 'user' ? 'ÖĞRENCİ' : 'YAPAY ZEKA SAAT';
+      const content = document.createElement('div');
+      content.className = 'content';
+      content.textContent = message.content || '';
+      const time = document.createElement('time');
+      time.textContent = formatDate(message.created_at);
+      card.append(role,content,time);
+      box.append(card);
+    });
+  }
+  async function loadDetail(id) {
+    selectedId = id;
+    renderProfiles();
+    $('detailEmpty').classList.add('hidden');
+    $('detail').classList.remove('hidden');
+    $('detailName').textContent = 'Yükleniyor...';
+    $('messages').replaceChildren();
+    try {
+      const data = await request('/api/teacher/profile?id=' + encodeURIComponent(id));
+      $('detailName').textContent = data.profile.name;
+      $('detailMeta').textContent = 'Oluşturulma: ' + formatDate(data.profile.created_at) + ' • Son kullanım: ' + formatDate(data.profile.last_active_at);
+      $('detailTheme').textContent = themeNames[data.profile.theme] || 'Neon';
+      renderMessages(data.messages || []);
+    } catch (error) {
+      $('detailName').textContent = 'Kayıt alınamadı';
+      $('messages').textContent = error.message;
+    }
+  }
+  async function loadProfiles() {
+    $('profileList').textContent = 'Yükleniyor...';
+    try {
+      const data = await request('/api/teacher/profiles');
+      profiles = data.profiles || [];
+      $('countProfiles').textContent = data.count || profiles.length;
+      $('countMessages').textContent = profiles.reduce((sum,p)=>sum+(p.message_count||0),0);
+      const week = Date.now() - 7*24*60*60*1000;
+      $('countActive').textContent = profiles.filter(p => p.last_active_at && new Date(p.last_active_at).getTime() >= week).length;
+      renderProfiles();
+      if (selectedId && profiles.some(p=>p.id===selectedId)) await loadDetail(selectedId);
+    } catch (error) {
+      if (error.message.includes('Öğretmen girişi')) showLogin('Oturum sona erdi. Yeniden giriş yap.');
+      else $('profileList').textContent = error.message;
+    }
+  }
+  $('loginForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    $('loginBtn').disabled = true;
+    $('loginError').textContent = 'Giriş yapılıyor...';
+    try {
+      await request('/api/teacher/login', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({password:$('password').value}) });
+      $('password').value = '';
+      showDashboard();
+      await loadProfiles();
+    } catch (error) { $('loginError').textContent = error.message; }
+    finally { $('loginBtn').disabled = false; }
+  });
+  $('refreshBtn').addEventListener('click', loadProfiles);
+  $('search').addEventListener('input', renderProfiles);
+  $('logoutBtn').addEventListener('click', async () => {
+    try { await request('/api/teacher/logout', {method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}); } catch (_) {}
+    profiles = []; selectedId = null; showLogin('Güvenli çıkış yapıldı.');
+  });
+  loadProfiles();
+})();
+</script>
+</body>
+</html>
