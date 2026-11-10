@@ -1,1 +1,2 @@
-# AI-WATCH uses only Python standard-library modules; no third-party packages required.
+# PostgreSQL connection for shared student profiles and teacher dashboard
+psycopg[binary]>=3.2,<4
