@@ -651,7 +651,7 @@
           historyList.append(button);
         });
       }
-      function saveHistoryMessage(role, content) {
+      async function saveHistoryMessage(role, content) {
         let item = activeConversation();
         if (!item) {
           item = { id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2), title: 'Yeni sohbet', createdAt: Date.now(), updatedAt: Date.now(), messages: [] };
@@ -667,6 +667,9 @@
         conversations = conversations.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).slice(0, 40);
         saveConversations();
         renderHistory();
+        const profile = currentProfile();
+        const messageId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('msg-' + Date.now() + '-' + Math.random().toString(16).slice(2));
+        await syncStudentMessage(profile, role, content, messageId);
       }
       function openConversation(id) {
         const item = conversations.find(entry => entry.id === id);
@@ -717,6 +720,79 @@
         try { localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles)); }
         catch (_) { showToast('Profil bu cihazda saklanamadı.'); }
       }
+      async function syncStudentProfile(profile) {
+        if (!profile) return false;
+        try {
+          const response = await fetch('/api/student/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+              id: profile.id,
+              name: profile.name,
+              theme: profile.theme || 'neon',
+              token: profile.serverToken || ''
+            })
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || !data.token) {
+            if (response.status === 401) showToast('Profilini eşitlemek için önce uygulamaya giriş yapmalısın.');
+            else if (response.status === 503) showToast('Öğrenci kayıt sistemi henüz etkinleştirilmedi; profil bu cihazda saklanıyor.');
+            return false;
+          }
+          profile.serverToken = data.token;
+          profile.syncedAt = Date.now();
+          persistProfiles();
+          return true;
+        } catch (_) {
+          showToast('Profil sunucuya eşitlenemedi. İnternet bağlantını kontrol et.');
+          return false;
+        }
+      }
+      async function syncStudentMessage(profile, role, content, messageId) {
+        if (!profile) return false;
+        if (!profile.serverToken) {
+          const ready = await syncStudentProfile(profile);
+          if (!ready) return false;
+        }
+        try {
+          const response = await fetch('/api/student/message', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+              id: profile.id,
+              token: profile.serverToken,
+              role,
+              content: String(content).slice(0, 1800),
+              message_id: messageId
+            })
+          });
+          if (!response.ok) {
+            const data = await response.json().catch(() => ({}));
+            if (response.status === 401) showToast('Öğrenci kaydı için yeniden giriş yapmalısın.');
+            else showToast(data.error || 'Konuşma kaydı öğretmen paneline gönderilemedi.');
+            return false;
+          }
+          return true;
+        } catch (_) {
+          showToast('Konuşma sunucuya eşitlenemedi; bu cihazda saklandı.');
+          return false;
+        }
+      }
+      async function syncLocalHistory(profile) {
+        if (!profile || profile.historyMigrated || !profile.serverToken) return;
+        for (const conversation of conversations) {
+          for (let i = 0; i < conversation.messages.length; i++) {
+            const message = conversation.messages[i];
+            const messageId = ('legacy-' + profile.id + '-' + conversation.id + '-' + i).slice(0, 100).replace(/[^A-Za-z0-9_-]/g, '-');
+            const ok = await syncStudentMessage(profile, message.role, message.content, messageId);
+            if (!ok) return;
+          }
+        }
+        profile.historyMigrated = true;
+        persistProfiles();
+      }
       function currentProfile() { return profiles.find(p => p.id === activeProfileId) || null; }
       function updateProfileLabel() {
         const profile = currentProfile();
@@ -730,6 +806,7 @@
         if (save && profile) {
           profile.theme = theme.id;
           persistProfiles();
+          syncStudentProfile(profile);
         }
       }
       function selectProfile(id) {
@@ -749,6 +826,7 @@
         closeFeature();
         showReply('Merhaba ' + profile.name + '! Yeni bir sohbet başlatabilirsin.');
         setMode('', 'SİSTEM HAZIR');
+        syncStudentProfile(profile).then(ok => { if (ok) syncLocalHistory(profile); });
       }
       function closeFeature() { featureOverlay.hidden = true; }
       function openFeature(title, subtitle, renderer) {
@@ -844,7 +922,7 @@
         featureBody.append(form);
         const note = document.createElement('p');
         note.className = 'feature-note';
-        note.textContent = 'Gizlilik: Gerçek soyad, telefon, okul numarası veya fotoğraf kullanma. Profiller yalnızca bu cihazda saklanır; başka cihaza aktarılmaz.';
+        note.textContent = 'Gizlilik: Gerçek soyad, telefon, okul numarası veya fotoğraf kullanma. Takma adın, temanın ve bu uygulamadaki soru-cevapların öğretmen hesabından görüntülenebilir.';
         featureBody.append(note);
       }
       function renderStudyChoices() {
@@ -900,6 +978,8 @@
       applyTheme(currentProfile() ? (currentProfile().theme || 'neon') : 'neon', false);
       if (!currentProfile()) {
         setTimeout(() => openFeature('Öğrenci profili oluştur', 'Her öğrenci için ayrı bir profil aç.', renderProfiles), 450);
+      } else {
+        syncStudentProfile(currentProfile()).then(ok => { if (ok) syncLocalHistory(currentProfile()); });
       }
       if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
 
@@ -989,7 +1069,7 @@
           : question;
         chatHistory.push({ role: 'user', content: prompt });
         chatHistory = chatHistory.slice(-10);
-        saveHistoryMessage('user', question);
+        await saveHistoryMessage('user', question);
         setMode('thinking', 'YAPAY ZEKA SAAT DÜŞÜNÜYOR');
         showReply('Sorunu düşünüyorum...');
         if (activeRequest) activeRequest.abort();
@@ -1011,7 +1091,7 @@
           if (!answer) throw new Error('Yapay Zeka Saat yanıt alamadı. Bir kez daha deneyebilir misin?');
           chatHistory.push({ role: 'assistant', content: answer });
           chatHistory = chatHistory.slice(-10);
-          saveHistoryMessage('assistant', answer);
+          await saveHistoryMessage('assistant', answer);
           speak(answer);
         } catch (error) {
           if (error.name === 'AbortError') return;
