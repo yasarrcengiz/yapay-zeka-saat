@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yapay-zeka-saat-v6';
+const CACHE_NAME = 'yapay-zeka-saat-v7';
 const APP_FILES = [
   '/', '/index.html', '/manifest.webmanifest', '/icon.svg',
   '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/doga-koleji-logo.svg'
