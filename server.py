@@ -244,9 +244,11 @@ class AIWatchHandler(SimpleHTTPRequestHandler):
                 if not row or not hmac.compare_digest(row[0], _token_hash(token)):
                     send_json(self, 403, {"error": "Bu öğrenci profiline erişim doğrulanamadı."})
                     return
+                # Keep usage counts and timestamps only. Do not retain children's question/answer text.
+                activity_label = "Öğrenci soru etkinliği" if role == "user" else "Yapay Zeka Saat yanıt etkinliği"
                 conn.execute(
                     "INSERT INTO student_messages (client_message_id, profile_id, role, content) VALUES (%s, %s, %s, %s) ON CONFLICT (client_message_id) DO NOTHING",
-                    (client_message_id, profile_id, role, content.strip()),
+                    (client_message_id, profile_id, role, activity_label),
                 )
                 conn.execute("UPDATE student_profiles SET last_active_at=NOW() WHERE id=%s", (profile_id,))
             send_json(self, 200, {"ok": True})
