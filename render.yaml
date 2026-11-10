@@ -14,5 +14,11 @@ services:
         sync: false
       - key: AI_WATCH_SESSION_SECRET
         generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: AI_WATCH_TEACHER_PASSWORD
+        sync: false
+      - key: AI_WATCH_TEACHER_SESSION_SECRET
+        generateValue: true
       - key: AI_WATCH_MODEL
         value: gpt-6-luna
